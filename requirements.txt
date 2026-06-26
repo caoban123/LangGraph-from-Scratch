@@ -1,0 +1,13 @@
+langgraph
+langchain
+ipython
+ipykernel
+jupyter
+langchain-openai
+langchain-community
+python-dotenv
+chromadb
+langchain-chroma
+tavily-python
+grandalf
+langchain-google-genai
