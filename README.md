@@ -167,18 +167,20 @@ Khi một Agent hoạt động qua nhiều lượt hỏi đáp, danh sách `mess
 
 ---
 
-## 9. Cấu trúc thư mục dự án
+## 9. Cấu trúc thư mục dự án và Chi tiết các tệp tin
+
+### Sơ đồ thư mục
 
 ```
 LangGraph-from-Scratch/
 │
-├── Agent/
-│   ├── AgentBot.py                 # Bot hội thoại đơn giản
-│   ├── MemoryAgent.py              # Bot hội thoại có bộ nhớ, lưu nhật ký ra logging.txt
-│   ├── React.py                    # Bot lập luận ReAct sử dụng công cụ toán học
-│   ├── Drafter.py                  # Bot trợ lý soạn thảo văn bản, viết/lưu file tự động
-│   ├── RAG_Agent.py                # Bot RAG tích hợp ChromaDB & PDF
-│   └── Stock_Market_Performance_2024.pdf  # Tài liệu PDF báo cáo tài chính
+├── Agent/                          # Chứa các Agent Python chạy bằng terminal
+│   ├── AgentBot.py                 # Bot hội thoại đơn giản không bộ nhớ
+│   ├── MemoryAgent.py              # Bot hội thoại có lưu lịch sử và ghi log
+│   ├── React.py                    # Bot lập luận và gọi công cụ (ReAct)
+│   ├── Drafter.py                  # Bot trợ lý viết và lưu file tài liệu tự động
+│   ├── RAG_Agent.py                # Core RAG Agent tích hợp ChromaDB & PDF
+│   └── Stock_Market_Performance_2024.pdf  # Tài liệu PDF dùng cho truy vấn RAG
 │
 ├── Exercises/                      # Các bài tập thực hành đồ thị LangGraph (.ipynb)
 │   ├── 1.ipynb
@@ -199,6 +201,36 @@ LangGraph-from-Scratch/
 ├── .env.example                    # Tệp cấu hình mẫu API Key
 └── README.md                       # Tài liệu hướng dẫn sử dụng dự án
 ```
+
+### Chi tiết các tệp tin trong các thư mục chính
+
+#### 1. Thư mục `Agent/` (Các mô hình AI Agent chạy bằng Python script)
+*   **`AgentBot.py`**:
+    *   *Mục đích*: Điểm bắt đầu cơ bản nhất để kiểm tra kết nối với Gemini API.
+    *   *Chi tiết kỹ thuật*: Xây dựng một đồ thị đơn giản nhất gồm một Node duy nhất (`process`) để gọi mô hình Gemini 2.5 Flash. Dự án này chạy một luồng hội thoại không lưu trạng thái (Stateless), tức là mỗi câu hỏi gửi lên sẽ độc lập với câu hỏi trước.
+*   **`MemoryAgent.py`**:
+    *   *Mục đích*: Tích hợp bộ nhớ hội thoại ngắn hạn vào Agent.
+    *   *Chi tiết kỹ thuật*: Thay vì khởi tạo lại State mỗi lượt, tệp này duy trì danh sách lịch sử tin nhắn (`conversation_history`) giữa các vòng lặp. Khi người dùng nhập `exit`, chương trình sẽ tự động định dạng và lưu toàn bộ cuộc hội thoại của bạn vào một file nhật ký cục bộ có tên `logging.txt`.
+*   **`React.py`**:
+    *   *Mục đích*: Minh họa mô hình lập luận ReAct (Reasoning and Acting) kết hợp sử dụng công cụ.
+    *   *Chi tiết kỹ thuật*: Agent được cấp 3 công cụ toán học tự tạo (`add`, `subtract`, `multiply`). Khi người dùng đưa ra các câu hỏi toán học phức tạp cần tính toán đa bước (ví dụ: *"Cộng 40 với 12 sau đó nhân với 6 rồi trừ đi 10"*), LLM sẽ quyết định gọi tuần tự các công cụ thích hợp để tìm ra kết quả chính xác, thay vì tự tính nhẩm (giúp tránh lỗi tính toán sai của LLM).
+*   **`Drafter.py`**:
+    *   *Mục đích*: Một trợ lý ảo giúp soạn thảo, sửa đổi văn bản và tự động xuất bản file tài liệu.
+    *   *Chi tiết kỹ thuật*: Sở hữu 2 công cụ là `update` (để viết hoặc cập nhật toàn bộ nội dung của một tài liệu lưu trữ toàn cục) và `save` (để ghi nội dung tài liệu ra một file `.txt` cụ thể trên ổ cứng). Agent sẽ lặp lại quá trình lắng nghe yêu cầu chỉnh sửa của người dùng cho đến khi nhận được chỉ thị lưu file và kết thúc luồng chạy.
+*   **`RAG_Agent.py`**:
+    *   *Mục đích*: Agent cốt lõi kết hợp truy xuất tài liệu bên ngoài (RAG) và đồ thị điều hướng LangGraph.
+    *   *Chi tiết kỹ thuật*: Nạp tệp PDF Báo cáo hiệu suất thị trường chứng khoán 2024, chia nhỏ văn bản và lưu trữ vector hóa vào cơ sở dữ liệu `ChromaDB`. Agent được trang bị công cụ tìm kiếm ngữ nghĩa `retriever_tool` để đọc dữ liệu từ vector store. Đồ thị sẽ tự động rẽ nhánh dựa trên hàm điều kiện `should_continue` để gọi công cụ tìm kiếm dữ liệu nếu câu hỏi của người dùng nằm trong tài liệu PDF.
+
+#### 2. Thư mục `Graphs/` (Các bài thực hành đồ thị căn bản)
+*   **`Hello_World_Graph.ipynb`**: Bài thực hành đầu tiên để khởi tạo một đồ thị rỗng, định nghĩa một State đơn giản, thêm các Node cơ bản và chạy đồ thị bằng lệnh `.invoke()`.
+*   **`Sequential_Graph.ipynb`**: Thực hành thiết kế luồng đồ thị tuyến tính (Sequential Workflows) chạy tuần tự từ Node A sang Node B sang Node C.
+*   **`Conditional_graph.ipynb`**: Cách sử dụng các Cạnh có điều kiện (`add_conditional_edges`) để định tuyến Agent đi theo các hướng khác nhau dựa trên kết quả đầu ra của Node trước đó.
+*   **`Looping_Graph.ipynb`**: Thực hành thiết kế các liên kết tuần hoàn (vòng lặp) cho phép Agent quay lại Node cũ để thử lại hoặc cập nhật dữ liệu.
+*   **`Multiple_inputs.ipynb`**: Bài học về cách xử lý luồng trạng thái phức tạp khi có nhiều nguồn dữ liệu đầu vào khác nhau cùng đổ về một Node.
+
+#### 3. Thư mục `Exercises/` (Các bài tập củng cố kiến thức)
+*   **`1.ipynb` đến `5.ipynb`**: Các file Jupyter Notebook rỗng được tạo sẵn đóng vai trò như các bảng nháp bài tập thực hành. Học viên sẽ tự tay code lại các mô hình đồ thị từ mức độ đơn giản (Hello World, Sequential) cho đến nâng cao (Custom Tool Calling, RAG, và Multi-Agent) tương đương với nội dung các bài học trong khóa học YouTube để củng cố và làm chủ kiến thức LangGraph.
+
 
 ---
 
