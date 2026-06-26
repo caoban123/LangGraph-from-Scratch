@@ -229,7 +229,21 @@ LangGraph-from-Scratch/
 *   **`Multiple_inputs.ipynb`**: Bài học về cách xử lý luồng trạng thái phức tạp khi có nhiều nguồn dữ liệu đầu vào khác nhau cùng đổ về một Node.
 
 #### 3. Thư mục `Exercises/` (Các bài tập củng cố kiến thức)
-*   **`1.ipynb` đến `5.ipynb`**: Các file Jupyter Notebook rỗng được tạo sẵn đóng vai trò như các bảng nháp bài tập thực hành. Học viên sẽ tự tay code lại các mô hình đồ thị từ mức độ đơn giản (Hello World, Sequential) cho đến nâng cao (Custom Tool Calling, RAG, và Multi-Agent) tương đương với nội dung các bài học trong khóa học YouTube để củng cố và làm chủ kiến thức LangGraph.
+*   **`1.ipynb` (Khởi đầu với Đồ thị Đơn giản)**:
+    *   *Mục tiêu*: Bài tập thực hành làm quen cách khai báo và gọi một đồ thị LangGraph tối giản.
+    *   *Nội dung*: Định nghĩa một `AgentState` cơ bản kiểu `TypedDict` chứa thuộc tính `message` dạng chuỗi. Thêm một Node duy nhất thực hiện việc cộng thêm chuỗi thông báo chúc mừng người học và thực thi chạy đồ thị thông qua câu lệnh `app.invoke()`.
+*   **`2.ipynb` (Xử lý Tính toán với State)**:
+    *   *Mục tiêu*: Làm quen với việc quản lý các thuộc tính số học và phép toán động trong `AgentState`.
+    *   *Nội dung*: State chứa danh sách các số nguyên (`values`), tên người dùng (`name`), phép toán lựa chọn (`operation`), và chuỗi kết quả (`result`). Thực hành xử lý tính toán tổng hoặc tích của chuỗi số dựa trên phép toán truyền vào trong State.
+*   **`3.ipynb` (Chuỗi Đồ thị Tuyến tính - Sequential Flow)**:
+    *   *Mục tiêu*: Xây dựng và kết nối đồ thị có luồng xử lý dữ liệu qua nhiều node liên tiếp.
+    *   *Nội dung*: Xây dựng chuỗi 3 nodes liên tiếp (`first_node` -> `second_node` -> `third_node`) để lần lượt xử lý các thông tin cá nhân của người dùng (tên, tuổi, kỹ năng) và cập nhật ghép nối chuỗi hoàn chỉnh vào trường `result` của State.
+*   **`4.ipynb` (Đồ thị Rẽ nhánh có Điều kiện - Conditional Flow)**:
+    *   *Mục tiêu*: Thiết lập logic rẽ nhánh động của đồ thị dựa trên điều kiện của dữ liệu đầu vào.
+    *   *Nội dung*: Xây dựng một máy tính đa bước nhận đầu vào gồm các cặp số và phép tính. Sử dụng các node tính toán cộng, trừ, nhân, chia cùng các hàm điều hướng rẽ nhánh (`decision1`, `decision2`) để quyết định node tiếp theo nào sẽ được chạy dựa trên phép toán được yêu cầu.
+*   **`5.ipynb` (Game Tự động Đoán Số - Higher or Lower Game - Looping Flow)**:
+    *   *Mục tiêu*: Thực hành xây dựng đồ thị có liên kết tuần hoàn (vòng lặp) để giải quyết một bài toán tương tác liên tục.
+    *   *Nội dung*: Phát triển một game đoán số tự động giữa hai giới hạn trên và dưới. `AgentState` theo dõi các thông số như số mục tiêu cần đoán (`target_number`), lịch sử đoán (`guesses`), số lần đoán (`attempts`), gợi ý (`hint`), giới hạn trên/dưới. Đồ thị sẽ lặp đi lặp lại các bước đoán số và kiểm tra, tự động thu hẹp phạm vi đoán dựa trên gợi ý từ hệ thống cho đến khi tìm ra đáp án chính xác.
 
 
 ---
