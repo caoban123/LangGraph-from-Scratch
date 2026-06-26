@@ -1,6 +1,7 @@
-# LangGraph AI Agents: Từ Cơ Bản Đến Nâng Cao (RAG, ReAct & Drafter)
+# LangGraph-from-Scratch: Học và Thực hành AI Agents
 
 Chào mừng bạn đến với kho lưu trữ (repository) học tập và thực hành xây dựng **AI Agent** sử dụng hệ sinh thái **LangGraph** và **LangChain**. Dự án này được thiết kế và thực hiện trong quá trình tự học, lấy cảm hứng và tham khảo trực tiếp từ khóa học hữu ích trên YouTube: [LangGraph Tutorial Video](https://www.youtube.com/watch?v=jGg_1h0qzaM&t=1995s).
+
 
 Mục tiêu chính của dự án là hiểu sâu sắc cách hoạt động của các hệ thống AI tự quyết (Agentic Workflows), cơ chế tự động gọi công cụ (**Tool Calling**), kết hợp với kỹ thuật tạo câu trả lời tăng cường bằng tìm kiếm (**RAG - Retrieval-Augmented Generation**), quản lý trạng thái luồng đi (**State Management**) và tối ưu hóa chi phí token.
 
@@ -169,16 +170,29 @@ Khi một Agent hoạt động qua nhiều lượt hỏi đáp, danh sách `mess
 ## 9. Cấu trúc thư mục dự án
 
 ```
-langgraph-rag-agent/
+LangGraph-from-Scratch/
 │
 ├── Agent/
 │   ├── AgentBot.py                 # Bot hội thoại đơn giản
-│   ├── MemoryAgent.py              # Bot hội thoại có bộ nhớ lưu file logging.txt
-│   ├── React.py                    # Bot lập luận ReAct toán học
-│   ├── Drafter.py                  # Bot trợ lý viết và lưu tài liệu
-│   ├── RAG_Agent.py                # Core RAG Agent tích hợp ChromaDB & PDF
-│   ├── Stock_Market_Performance_2024.pdf  # Tài liệu PDF dùng để truy vấn RAG
-│   └── .env                        # Chứa khóa API cá nhân (Không commit lên Git)
+│   ├── MemoryAgent.py              # Bot hội thoại có bộ nhớ, lưu nhật ký ra logging.txt
+│   ├── React.py                    # Bot lập luận ReAct sử dụng công cụ toán học
+│   ├── Drafter.py                  # Bot trợ lý soạn thảo văn bản, viết/lưu file tự động
+│   ├── RAG_Agent.py                # Bot RAG tích hợp ChromaDB & PDF
+│   └── Stock_Market_Performance_2024.pdf  # Tài liệu PDF báo cáo tài chính
+│
+├── Exercises/                      # Các bài tập thực hành đồ thị LangGraph (.ipynb)
+│   ├── 1.ipynb
+│   ├── 2.ipynb
+│   ├── 3.ipynb
+│   ├── 4.ipynb
+│   └── 5.ipynb
+│
+├── Graphs/                         # Các ví dụ cấu trúc đồ thị cơ bản (.ipynb)
+│   ├── Hello_World_Graph.ipynb
+│   ├── Sequential_Graph.ipynb
+│   ├── Conditional_graph.ipynb
+│   ├── Looping_Graph.ipynb
+│   └── Multiple_inputs.ipynb
 │
 ├── .gitignore                      # Chỉ định các tệp/thư mục Git bỏ qua
 ├── requirements.txt                # Danh sách các thư viện cần cài đặt
@@ -192,8 +206,8 @@ langgraph-rag-agent/
 
 ### Bước 1: Clone kho lưu trữ
 ```bash
-git clone <URL_KHO_LUU_TRU_CUA_BAN>
-cd langgraph-rag-agent
+git clone https://github.com/caoban123/LangGraph-from-Scratch.git
+cd LangGraph-from-Scratch
 ```
 
 ### Bước 2: Tạo và kích hoạt môi trường ảo
